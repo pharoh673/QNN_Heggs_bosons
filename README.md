@@ -1,9 +1,9 @@
-# QNN_Heggs_bosons
-
 # Quantum Neural Networks for Higgs Boson Classification  
+[Open the analysis notebook](QNN_Heggs_bosons.ipynb)
+
 ### Variational Quantum Circuits with Amplitude & Angle Encoding (Qulacs)
 
-This repository contains a full benchmarking study of **Quantum Neural Networks (QNNs)** applied to **Higgs boson signal/background classification** using the UCI Higgs dataset.  
+This repository contains a full benchmarking study of **Quantum Neural Networks (QNNs)** applied to **Higgs boson signal/background classification** using the [ATLAS Higgs Machine Learning Challenge dataset](https://opendata.cern.ch/record/328) from CERN Open Data.  
 We train **Variational Quantum Circuits (VQCs)** for binary classification using both:
 
 - **Amplitude Encoding (AENC)**  
@@ -106,7 +106,7 @@ All models trained on identical dataset splits.
 |--------|--------|----------|
 | **4** | **L6** | **0.723** |
 
-### **Best angle-encoding model (overall winner)**  
+### **Best angle-encoding model in the reported runs**  
 | Qubits | Layers | Accuracy |
 |--------|--------|----------|
 | **4** | **L6** | **0.758** |
@@ -148,3 +148,4 @@ These can be reproduced via:
 ```python
 show_confusion("angle", 4, 6)
 show_confusion("amplitude", 4, 6)
+```
