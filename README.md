@@ -21,45 +21,9 @@ Events are labeled:
 - **0 → background** (non-Higgs processes)  
 - **1 → signal** (Higgs boson decay events)
 
-These events are noisy, correlated, and nonlinear, making them a strong testing ground for **quantum models**, which may capture nonclassical correlations efficiently.
+## Comparing the encodings
 
-This repo explores how different **quantum data encoding strategies** and **circuit depths** affect performance.
-
----
-
-## ⚛️ Quantum Model Summary
-
-### **Amplitude Encoding (AENC)**  
-- Maps 8 real-valued features → normalized quantum state vector.  
-- Extremely compact representation (log₂ dimension).  
-- Con: training becomes difficult as qubit count increases (barren plateaus).  
-- Works best with **few qubits + deep circuits**.
-
-### **Angle Encoding (ANGEC)**  
-- Features encoded via **RX** and **RZ** rotations.  
-- Supported by nearly all hardware.  
-- Robust and expressive with shallow depth.  
-- Scales well with qubits.
-
----
-
-## 🧱 Variational Circuit Architecture
-
-Each VQC consists of:
-
-1. **Encoding Layer**  
-   - AENC → amplitude state  
-   - ANGEC → RX(xᵢ), RZ(xᵢ) per qubit
-
-2. **Variational Layers** (repeated `L` times)  
-Ry(θᵢ), Rz(φᵢ) on each qubit
-Ring of CNOT entanglers
-
-
-3. **Measurement**  
-- Expectation value ⟨Z₀⟩ → sigmoid → probability(signal)
-
----
+The notebook compares amplitude encoding, which stores normalized features in state amplitudes, with angle encoding, which uses features as rotation angles. Both classifiers use variational circuits simulated with Qulacs.
 
 ## 📊 Dataset Setup
 
@@ -86,53 +50,16 @@ All training loops include tqdm progress bars.
 
 ---
 
-## 🧪 Benchmark Configurations
+## Test accuracy by circuit size
 
-We benchmark these models:
+| Qubits | Layers | Amplitude encoding | Angle encoding |
+|---:|---:|---:|---:|
+| 4 | 2 | 67.0% | 69.5% |
+| 4 | 6 | 72.3% | 75.8% |
+| 8 | 2 | 63.8% | 63.6% |
+| 8 | 4 | 71.2% | 65.9% |
 
-| Encoding | Qubits | Layers |
-|----------|--------|--------|
-| AENC     | 4, 8   | 2, 4, 6 |
-| ANGEC    | 4, 8   | 2, 3, 6 |
-
-All models trained on identical dataset splits.
-
----
-
-## 🏆 Results Summary
-
-### **Best amplitude model**
-| Qubits | Layers | Accuracy |
-|--------|--------|----------|
-| **4** | **L6** | **0.723** |
-
-### **Best angle-encoding model in the reported runs**  
-| Qubits | Layers | Accuracy |
-|--------|--------|----------|
-| **4** | **L6** | **0.758** |
-
-### Key Findings
-
-- Angle encoding achieved **higher accuracy** and **smoother convergence**.  
-- Increasing **layers** mattered more than increasing **qubits**.  
-- 12-qubit amplitude models were too unstable to train (as expected).  
-- QNNs can learn meaningful physical structure from Higgs features.
-
----
-
-## 📈 Example Benchmark Plot
-
-> Amplitude vs Angle Encoding — Test Accuracy vs Layers  
-*(Generated in notebook)*
-
-- Blue = amplitude  
-- Green = angle  
-- Circles = 4 qubits  
-- Squares = 8 qubits  
-
-Angle encoding consistently dominates amplitude encoding.
-
----
+Angle encoding scored higher in both four-qubit comparisons. Amplitude encoding scored higher in both eight-qubit comparisons, with only 0.2 percentage points separating the models at two layers. These are individual test results. Repeated splits and training seeds would help quantify uncertainty.
 
 ## 🔍 Confusion Matrices
 
